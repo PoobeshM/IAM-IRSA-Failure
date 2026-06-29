@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Federated": "arn:aws:iam::885412329878:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/E33888674DB1EA8E2F007C6CF7E4F73C"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+        "StringEquals": {
+          "oidc.eks.us-east-1.amazonaws.com/id/E33888674DB1EA8E2F007C6CF7E4F73C:sub": "system:serviceaccount:default:dynamodb-sa",
+          "oidc.eks.us-east-1.amazonaws.com/id/E33888674DB1EA8E2F007C6CF7E4F73C:aud": "sts.amazonaws.com"
+        }
+      }
+    }
+  ]
+}
